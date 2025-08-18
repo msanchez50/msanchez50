@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Report Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    label { display: block; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Login</h1>
+  <form id="loginForm">
+    <label>Username: <input type="text" id="username" required /></label>
+    <label>Password: <input type="password" id="password" required /></label>
+    <button type="submit">Login</button>
+  </form>
+
+  <section id="filters" style="display:none;">
+    <h2>Report Filters</h2>
+    <form id="reportForm">
+      <label>Start Date: <input type="date" id="startDate" /></label>
+      <label>End Date: <input type="date" id="endDate" /></label>
+      <label>Status:
+        <select id="status">
+          <option value="">Any</option>
+          <option value="open">Open</option>
+          <option value="closed">Closed</option>
+        </select>
+      </label>
+      <button type="submit">Generate Report</button>
+    </form>
+    <pre id="reportOutput"></pre>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
