@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Template Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Template Generator</h1>
+      <p>
+        Select the files that should be included in the template package and
+        provide a name for the generated archive. When you click
+        <strong>Generate Templates</strong>, the files are uploaded to the
+        backend, processed by the generation script, and a <code>.tar.gz</code>
+        archive is returned for download.
+      </p>
+      <form id="generator-form">
+        <label for="outputName">Output archive name</label>
+        <input
+          id="outputName"
+          name="outputName"
+          type="text"
+          placeholder="project-templates"
+          required
+        />
+
+        <label for="inputFiles">Input files</label>
+        <input id="inputFiles" name="inputFiles" type="file" multiple />
+
+        <button type="submit">Generate Templates</button>
+      </form>
+
+      <section id="status" role="status" aria-live="polite"></section>
+
+      <section class="help">
+        <h2>How to deploy on SharePoint</h2>
+        <ol>
+          <li>
+            Upload the entire <code>public</code> folder to your SharePoint site
+            (for example to a document library).
+          </li>
+          <li>
+            Share the URL to <code>index.html</code> with your users so they can
+            open the interface directly in their browsers.
+          </li>
+          <li>
+            Run the Node.js backend separately (for example on an internal
+            server) and update the <code>API_BASE_URL</code> constant in
+            <code>app.js</code> if it is hosted on a different origin.
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
